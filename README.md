@@ -45,7 +45,7 @@ email app (`mailto:`). A `_gotcha` honeypot field filters bots.
 ## Open TODOs
 
 - Real repo URLs for Voyageo and Tilevania (`src/data/site.ts`, marked `TODO`).
-- Photos and screenshots listed above.
+- Social preview image `public/og.png`.
 
 ## Deviations from the handoff
 

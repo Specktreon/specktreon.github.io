@@ -125,7 +125,7 @@ export const education = [
 
 export const toolkit = [
   'Python', 'PyTorch', 'TensorFlow / Keras', 'scikit-learn', 'pandas', 'NumPy', 'Mesa', 'Java', 'C#',
-  'Unity', 'SQL', 'TypeScript', 'Vue', 'React', 'Node.js', 'Docker', 'Git',
+  'Unity', 'SQL', 'TypeScript', 'Vue', 'React', 'Node.js', 'Docker', 'Git', 'AI-assisted coding', 'Generative AI',
 ];
 
 export const passions = [
@@ -133,6 +133,8 @@ export const passions = [
   { label: 'Cut', title: 'Video editing', teaser: 'Timelines, pacing, the right cut.', text: 'Trimming, syncing to music, colour and pacing until it feels right. Same patience as debugging.' },
   { label: 'Move', title: 'Gym + running', teaser: 'Lifting and kilometres.', text: 'Progressive overload and long runs — where the best ideas show up uninvited.' },
   { label: 'Listen', title: 'Music', teaser: 'Always something playing.', text: 'The soundtrack to deep work, workouts and late runs.' },
+  { label: 'Build', title: 'Vibecoding', teaser: 'From idea to working app in an evening.', text: 'Prototyping apps with AI coding assistants: describe, generate, review, ship. This site was built that way.' },
+  { label: 'Create', title: 'AI content', teaser: 'Images and videos made with AI.', text: 'Generating visuals and clips with generative AI tools, then editing them into short videos worth watching.' },
 ];
 
 export const links = {
