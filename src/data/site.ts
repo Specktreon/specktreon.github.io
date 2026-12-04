@@ -90,8 +90,7 @@ export const projects: Project[] = [
     meta: 'Unity',
     desc: '2D tile-based platformer.',
     tags: ['C#', 'Unity'],
-    // TODO: real repo URL
-    url: 'https://github.com/Specktreon',
+    url: 'https://github.com/Specktreon/TileVania',
     visual: 'image',
     image: 'images/tilevania.png',
   },
