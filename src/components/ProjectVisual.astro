@@ -1,0 +1,359 @@
+---
+// Illustrative mini-mockups for projects without screenshots.
+// Sized in container-query units (cqw) so they scale with the card.
+import type { Project } from '../data/site';
+import Photo from './Photo.astro';
+
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+---
+
+<div class="visual" aria-hidden={p.visual !== 'image' ? 'true' : undefined}>
+  {
+    p.visual === 'image' && p.image && (
+      <Photo src={p.image} alt={`Screenshot of ${p.name}`} placeholder={`Screenshot — ${p.name}`} />
+    )
+  }
+
+  {
+    p.visual === 'dishly' && (
+      <div class="window">
+        <div class="bar">
+          <span class="dot" />
+          <span class="dot" />
+          <span class="dot" />
+          <span class="url" />
+        </div>
+        <div style="padding:3cqw 3.5cqw;display:flex;flex-direction:column;gap:3cqw;">
+          <div style="display:flex;align-items:center;gap:2cqw;">
+            <span style="font-weight:800;font-size:3cqw;letter-spacing:-0.03em;color:oklch(0.55 0.16 45);">Dishly</span>
+            <span style="flex:1;height:5cqw;border-radius:3cqw;border:1px solid #e6e4e3;display:flex;align-items:center;padding:0 2cqw;font-size:2cqw;color:#555;">
+              chicken
+            </span>
+            <span style="height:5cqw;padding:0 2.6cqw;border-radius:3cqw;background:oklch(0.55 0.16 45);color:#fff;font-size:1.9cqw;font-weight:700;display:flex;align-items:center;">
+              Search
+            </span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2.2cqw;">
+            {[
+              ['Chicken Curry', 'Indian · 35 min', 'oklch(0.78 0.12 70),oklch(0.62 0.15 45)'],
+              ['Teriyaki Chicken', 'Japanese · 25 min', 'oklch(0.7 0.1 30),oklch(0.5 0.12 25)'],
+              ['Chicken Fajitas', 'Mexican · 30 min', 'oklch(0.8 0.11 110),oklch(0.6 0.12 140)'],
+            ].map(([t, s, g]) => (
+              <div style="display:flex;flex-direction:column;gap:1cqw;">
+                <div style={`aspect-ratio:4/3;border-radius:1.6cqw;background:linear-gradient(135deg,${g});`} />
+                <span style="font-size:1.8cqw;font-weight:700;">{t}</span>
+                <span style="font-size:1.5cqw;color:#888;">{s}</span>
+              </div>
+            ))}
+            {[
+              'oklch(0.82 0.08 85),oklch(0.66 0.1 60)',
+              'oklch(0.75 0.09 20),oklch(0.58 0.13 35)',
+              'oklch(0.8 0.08 150),oklch(0.62 0.1 160)',
+            ].map((g) => (
+              <div style={`aspect-ratio:4/3;border-radius:1.6cqw;background:linear-gradient(135deg,${g});`} />
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    p.visual === 'voyageo' && (
+      <div class="window">
+        <div class="bar">
+          <span class="dot" />
+          <span class="dot" />
+          <span class="dot" />
+          <span class="url" />
+        </div>
+        <div style="flex:1;display:flex;min-height:0;">
+          <div style="width:30%;padding:2.6cqw;display:flex;flex-direction:column;gap:1.8cqw;border-right:1px solid #eee;">
+            <span style="font-weight:800;font-size:2.8cqw;letter-spacing:-0.03em;color:oklch(0.48 0.12 240);">Voyageo</span>
+            {[
+              ['Paris → Lyon', 'Sat · 3 seats left', true],
+              ['Lyon → Marseille', 'Sun · 1 seat left', false],
+              ['Nice → Genoa', 'Mon · 2 seats left', false],
+            ].map(([t, s, active]) => (
+              <div
+                style={`padding:1.6cqw;border-radius:1.4cqw;display:flex;flex-direction:column;gap:0.6cqw;${active ? 'background:oklch(0.95 0.03 240);' : 'border:1px solid #eee;'}`}
+              >
+                <span style="font-size:1.8cqw;font-weight:700;">{t}</span>
+                <span style="font-size:1.5cqw;color:#777;">{s}</span>
+              </div>
+            ))}
+          </div>
+          <div style="flex:1;position:relative;background:oklch(0.95 0.025 140);overflow:hidden;">
+            <div style="position:absolute;right:-10cqw;bottom:-14cqw;width:34cqw;height:30cqw;border-radius:50%;background:oklch(0.88 0.05 230);" />
+            <div style="position:absolute;left:-5%;top:38%;width:110%;height:1cqw;background:#fff;transform:rotate(-12deg);" />
+            <div style="position:absolute;left:30%;top:-10%;width:0.8cqw;height:120%;background:#fff;transform:rotate(18deg);" />
+            <div style="position:absolute;left:-5%;top:72%;width:80%;height:0.6cqw;background:#fff;transform:rotate(6deg);" />
+            <div style="position:absolute;left:24%;top:30%;width:38%;border-top:0.5cqw dashed oklch(0.48 0.12 240);transform:rotate(28deg);transform-origin:left;" />
+            <span class="pin" style="left:22%;top:26%;" />
+            <span class="pin" style="left:52%;top:52%;" />
+            <span style="position:absolute;left:70%;top:20%;width:2.4cqw;height:2.4cqw;border-radius:50%;background:oklch(0.48 0.12 240);border:0.5cqw solid #fff;" />
+            <div style="position:absolute;left:57%;top:36%;padding:1.2cqw 1.8cqw;border-radius:1.2cqw;background:#fff;box-shadow:0 1cqw 3cqw rgba(0,0,0,.15);font-size:1.6cqw;font-weight:700;white-space:nowrap;">
+              Lyon · 3 travellers
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    p.visual === 'phd' && (
+      <div class="window" style="flex-direction:row;">
+        <div style="width:12cqw;flex:none;background:#201e1d;padding:2.4cqw 2cqw;display:flex;flex-direction:column;gap:2cqw;">
+          <span style="font-size:2.2cqw;font-weight:800;color:#fff;">PhD</span>
+          <span style="height:1.2cqw;width:80%;border-radius:1cqw;background:rgba(255,255,255,.5);" />
+          <span style="height:1.2cqw;width:65%;border-radius:1cqw;background:rgba(255,255,255,.22);" />
+          <span style="height:1.2cqw;width:72%;border-radius:1cqw;background:rgba(255,255,255,.22);" />
+          <span style="height:1.2cqw;width:58%;border-radius:1cqw;background:rgba(255,255,255,.22);" />
+        </div>
+        <div style="flex:1;padding:2.6cqw 3cqw;display:flex;flex-direction:column;gap:2.2cqw;min-width:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:2.6cqw;font-weight:800;letter-spacing:-0.02em;">Candidates</span>
+            <span style="padding:0.9cqw 1.8cqw;border-radius:1cqw;background:oklch(0.5 0.1 165);color:#fff;font-size:1.6cqw;font-weight:700;">
+              + Register
+            </span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw;">
+            {[
+              ['Registered', '128'],
+              ['In review', '24'],
+              ['Defended', '9'],
+            ].map(([l, n]) => (
+              <div style="padding:1.6cqw;border-radius:1.2cqw;background:#f5f4f4;">
+                <span style="display:block;font-size:1.4cqw;color:#777;">{l}</span>
+                <span style="font-size:3cqw;font-weight:800;">{n}</span>
+              </div>
+            ))}
+          </div>
+          <div style="display:flex;flex-direction:column;font-size:1.6cqw;">
+            <div class="row" style="padding:1cqw 0;color:#888;border-bottom:1px solid #eee;">
+              <span>Name</span>
+              <span>Field</span>
+              <span>Status</span>
+            </div>
+            {[
+              ['A. Benali', 'Computer Sci.', 'Accepted', 'oklch(0.94 0.05 150)', 'oklch(0.42 0.12 150)'],
+              ['S. Haddad', 'Mathematics', 'In review', 'oklch(0.95 0.05 85)', 'oklch(0.45 0.1 70)'],
+              ['M. Kaci', 'Physics', 'Submitted', '#f1f0f0', '#555'],
+            ].map(([n, f, s, bg, fg], i) => (
+              <div class="row" style={`padding:1.2cqw 0;${i < 2 ? 'border-bottom:1px solid #f1f1f1;' : ''}`}>
+                <span style="font-weight:600;">{n}</span>
+                <span>{f}</span>
+                <span style={`justify-self:start;padding:0.4cqw 1.2cqw;border-radius:2cqw;background:${bg};color:${fg};`}>{s}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    p.visual === 'alzheimer' && (
+      <div
+        class="window"
+        style="background:#1d1b1a;box-shadow:0 2cqw 6cqw rgba(0,0,0,.18);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:2cqw;line-height:1.75;color:#cfcac7;"
+      >
+        <div class="bar" style="border-bottom-color:#2e2b2a;">
+          <span class="dot" style="background:#4a4644;" />
+          <span class="dot" style="background:#4a4644;" />
+          <span class="dot" style="background:#4a4644;" />
+          <span style="margin-left:2cqw;font-size:1.6cqw;color:#8a8482;">train.py — ADNI PET</span>
+        </div>
+        <div style="padding:2.6cqw 3.4cqw;display:flex;flex-direction:column;">
+          <span>
+            <span style="color:oklch(0.75 0.14 150);">$</span> python train.py --classes AD MCI CN
+          </span>
+          <span style="color:#8a8482;">Loading PET volumes (DICOM)…</span>
+          <span style="color:#8a8482;">Balancing classes with GAN samples…</span>
+          <span>
+            Training custom CNN <span style="color:#6d6866;">━━━━━━━━━━━━━━━━</span> done
+          </span>
+          <span>Evaluating on held-out test set…</span>
+          <span style="margin-top:1.2cqw;font-size:3.4cqw;font-weight:700;color:#fff;">
+            accuracy <span style="color:oklch(0.7 0.19 35);">98.39%</span>
+          </span>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    p.visual === 'gene' && (
+      <div class="window" style="padding:3.4cqw 4cqw 0;gap:1cqw;">
+        <span style="font-size:2.4cqw;font-weight:800;letter-spacing:-0.02em;">NB negative log-likelihood</span>
+        <span style="font-size:1.7cqw;color:#888;">Lower is better · 78M gene–experiment pairs · 88 species</span>
+        <div style="flex:1;display:flex;align-items:flex-end;gap:8cqw;padding:0 8cqw;border-bottom:1px solid #ddd;margin-top:2cqw;">
+          <div class="barcol">
+            <span style="font-size:2.4cqw;font-weight:700;color:#777;">8.58</span>
+            <div style="width:100%;height:85%;border-radius:1.2cqw 1.2cqw 0 0;background:#d9d6d5;" />
+          </div>
+          <div class="barcol">
+            <span style="font-size:2.4cqw;font-weight:700;color:var(--accent-700);">7.16</span>
+            <div style="width:100%;height:71%;border-radius:1.2cqw 1.2cqw 0 0;background:var(--accent);" />
+          </div>
+        </div>
+        <div style="display:flex;gap:8cqw;padding:1.2cqw 8cqw 2.4cqw;font-size:1.8cqw;color:#666;">
+          <span style="flex:1;text-align:center;">Baseline</span>
+          <span style="flex:1;text-align:center;font-weight:700;color:#201e1d;">My model</span>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    p.visual === 'taxi' && (
+      <Fragment>
+        <div class="streets" />
+        <span class="taxi" style="left:11.2cqw;top:6cqw;" />
+        <span class="taxi" style="left:34cqw;top:23.6cqw;" />
+        <span class="taxi v" style="left:23.6cqw;top:40cqw;" />
+        <span class="taxi v" style="left:47.6cqw;top:9cqw;" />
+        <span class="pax" style="left:16cqw;top:23.4cqw;" />
+        <span class="pax" style="left:29cqw;top:11cqw;" />
+        <span class="pax" style="left:40cqw;top:47cqw;" />
+        <span class="pax" style="left:6cqw;top:35.4cqw;" />
+        <div style="position:absolute;right:5cqw;top:6cqw;bottom:6cqw;width:38cqw;background:#fff;border-radius:2cqw;box-shadow:0 2cqw 5cqw rgba(0,0,0,.14);padding:3cqw;display:flex;flex-direction:column;gap:2.4cqw;">
+          <span style="font-size:2.3cqw;font-weight:800;letter-spacing:-0.02em;">Passengers served</span>
+          <div style="display:flex;flex-direction:column;gap:0.8cqw;">
+            <div style="display:flex;justify-content:space-between;font-size:1.7cqw;">
+              <span>Ride sharing</span>
+              <strong>86.3%</strong>
+            </div>
+            <div class="track">
+              <div style="height:100%;width:86.3%;border-radius:1cqw;background:var(--accent);" />
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.8cqw;">
+            <div style="display:flex;justify-content:space-between;font-size:1.7cqw;color:#777;">
+              <span>Baseline</span>
+              <strong>58.3%</strong>
+            </div>
+            <div class="track">
+              <div style="height:100%;width:58.3%;border-radius:1cqw;background:#cfcbca;" />
+            </div>
+          </div>
+          <div style="margin-top:auto;display:flex;flex-direction:column;gap:0.8cqw;font-size:1.6cqw;color:#666;">
+            <span style="display:flex;align-items:center;gap:1cqw;">
+              <span style="width:2cqw;height:1.3cqw;border-radius:0.3cqw;background:oklch(0.82 0.16 90);border:0.3cqw solid #201e1d;" />
+              Taxi agent
+            </span>
+            <span style="display:flex;align-items:center;gap:1cqw;">
+              <span style="width:1.4cqw;height:1.4cqw;border-radius:50%;background:var(--accent);" />
+              Passenger agent
+            </span>
+          </div>
+        </div>
+      </Fragment>
+    )
+  }
+</div>
+
+<style>
+  .visual {
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--fill);
+    container-type: inline-size;
+    position: relative;
+  }
+  .window {
+    position: absolute;
+    inset: 6cqw 6cqw 0;
+    background: #fff;
+    border-radius: 2cqw 2cqw 0 0;
+    box-shadow: 0 2cqw 6cqw rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .bar {
+    height: 5cqw;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 1cqw;
+    padding: 0 2.4cqw;
+    border-bottom: 1px solid #eee;
+  }
+  .dot {
+    width: 1.3cqw;
+    height: 1.3cqw;
+    border-radius: 50%;
+    background: #e3e1e0;
+  }
+  .url {
+    margin-left: 2cqw;
+    height: 2.6cqw;
+    width: 30cqw;
+    border-radius: 2cqw;
+    background: var(--fill);
+  }
+  .pin {
+    position: absolute;
+    width: 3cqw;
+    height: 3cqw;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 0.6cqw solid #fff;
+    box-shadow: 0 0.6cqw 1.4cqw rgba(0, 0, 0, 0.2);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr 1fr;
+    align-items: center;
+  }
+  .barcol {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1cqw;
+    height: 100%;
+    justify-content: flex-end;
+  }
+  .streets {
+    position: absolute;
+    inset: 0;
+    background-color: #e4e1e0;
+    background-image:
+      repeating-linear-gradient(0deg, #fff 0 6px, transparent 6px 60px),
+      repeating-linear-gradient(90deg, #fff 0 6px, transparent 6px 60px);
+    background-position:
+      0 18px,
+      24px 0;
+  }
+  .taxi {
+    position: absolute;
+    width: 2.6cqw;
+    height: 1.6cqw;
+    border-radius: 0.4cqw;
+    background: oklch(0.82 0.16 90);
+    border: 0.3cqw solid #201e1d;
+  }
+  .taxi.v {
+    width: 1.6cqw;
+    height: 2.6cqw;
+  }
+  .pax {
+    position: absolute;
+    width: 1.6cqw;
+    height: 1.6cqw;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .track {
+    height: 2cqw;
+    border-radius: 1cqw;
+    background: #f1f0f0;
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {
+  /** Path relative to /public, e.g. "images/avatar.jpg". */
+  src: string;
+  alt: string;
+  placeholder: string;
+  class?: string;
+}
+
+const { src, alt, placeholder, class: className } = Astro.props;
+const exists = existsSync(join(process.cwd(), 'public', src));
+const url = import.meta.env.BASE_URL.replace(/\/?$/, '/') + src;
+---
+
+{
+  exists ? (
+    <img src={url} alt={alt} class={className} loading="lazy" decoding="async" />
+  ) : (
+    <div class:list={['placeholder', className]} role="img" aria-label={alt}>
+      {placeholder}
+    </div>
+  )
+}
+
+<style>
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+</style>
