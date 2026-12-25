@@ -49,6 +49,7 @@ const en = {
     paragraphs: [
       "I came to AI from software engineering. My master's thesis in Constantine used deep learning on brain PET scans, and I am now studying Data, Knowledge and Hybrid AI (DKAI) at Paris-Saclay.",
       'I like systems that can show their evidence: a research agent that drops any claim it cannot quote, a classifier that points to the cases it learned from, lecture notes that cite the transcript.',
+      'I also vibe-code: I use Claude and prompting in my projects to go from an idea to a working app faster.',
       'Away from the models, I make small Unity games, edit video, create content with generative AI tools and go running.',
     ],
     facts: [
@@ -73,7 +74,8 @@ const en = {
     title: 'Skills',
     groups: [
       { name: 'AI & machine learning', items: ['Python', 'PyTorch', 'TensorFlow / Keras', 'scikit-learn', 'NumPy', 'pandas', 'Matplotlib', 'Jupyter', 'Model evaluation'] },
-      { name: 'LLM & agents', items: ['Ollama', 'RAG', 'Tool calling', 'Structured outputs', 'Whisper', 'Claude Code'] },
+      { name: 'LLM & agents', items: ['Ollama', 'RAG', 'Tool calling', 'Structured outputs', 'Whisper'] },
+      { name: 'AI-assisted development', items: ['Vibe coding', 'Claude', 'Claude Code', 'Prompt engineering'] },
       { name: 'Deep learning', items: ['CNNs', 'GANs', 'Data augmentation', 'Medical imaging'] },
       { name: 'Knowledge & reasoning', items: ['Knowledge graphs', 'RDF', 'OWL', 'SPARQL', 'Constraint programming'] },
       { name: 'Multi-agent systems', items: ['Mesa', 'JADE', 'FIPA-ACL', 'Contract Net Protocol'] },
@@ -98,7 +100,7 @@ const en = {
         years: '2022 – 2024',
         degree: "Master's in Software Engineering",
         school: 'Abdelhamid Mehri – Constantine 2 University, Algeria',
-        detail: "Thesis on Alzheimer's disease classification from PET scans with deep learning, graded 16.75/20.",
+        detail: "Thesis on Alzheimer's disease classification from PET scans with deep learning.",
       },
       {
         years: '2019 – 2022',
@@ -157,6 +159,7 @@ const fr: Dict = {
     paragraphs: [
       "Je suis venu à l'IA par le génie logiciel. Mon mémoire de master à Constantine appliquait le deep learning à des images TEP du cerveau, et j'étudie maintenant en Data, Knowledge and Hybrid AI (DKAI) à Paris-Saclay.",
       "J'aime les systèmes qui montrent leurs preuves : un agent de recherche qui écarte toute affirmation qu'il ne peut pas citer, un classifieur qui montre les cas dont il s'inspire, des notes de cours qui citent la transcription.",
+      "Je pratique aussi le vibe coding : j'utilise Claude et le prompting dans mes projets pour passer plus vite de l'idée à l'application.",
       "En dehors des modèles, je crée de petits jeux Unity, je fais du montage vidéo, je crée du contenu avec des outils d'IA générative et je cours.",
     ],
     facts: [
@@ -181,7 +184,8 @@ const fr: Dict = {
     title: 'Compétences',
     groups: [
       { name: 'IA et machine learning', items: ['Python', 'PyTorch', 'TensorFlow / Keras', 'scikit-learn', 'NumPy', 'pandas', 'Matplotlib', 'Jupyter', 'Évaluation de modèles'] },
-      { name: 'LLM et agents', items: ['Ollama', 'RAG', "Appels d'outils", 'Sorties structurées', 'Whisper', 'Claude Code'] },
+      { name: 'LLM et agents', items: ['Ollama', 'RAG', "Appels d'outils", 'Sorties structurées', 'Whisper'] },
+      { name: 'Développement assisté par IA', items: ['Vibe coding', 'Claude', 'Claude Code', 'Prompt engineering'] },
       { name: 'Deep learning', items: ['CNN', 'GAN', 'Augmentation de données', 'Imagerie médicale'] },
       { name: 'Connaissances et raisonnement', items: ['Graphes de connaissances', 'RDF', 'OWL', 'SPARQL', 'Programmation par contraintes'] },
       { name: 'Systèmes multi-agents', items: ['Mesa', 'JADE', 'FIPA-ACL', 'Contract Net Protocol'] },
@@ -206,7 +210,7 @@ const fr: Dict = {
         years: '2022 – 2024',
         degree: 'Master en génie logiciel',
         school: 'Université Abdelhamid Mehri – Constantine 2, Algérie',
-        detail: "Mémoire sur la classification de la maladie d'Alzheimer à partir d'images TEP par deep learning, noté 16,75/20.",
+        detail: "Mémoire sur la classification de la maladie d'Alzheimer à partir d'images TEP par deep learning.",
       },
       {
         years: '2019 – 2022',
