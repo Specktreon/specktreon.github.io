@@ -1,0 +1,350 @@
+---
+import '../styles/fonts.css';
+import '../styles/global.css';
+import display from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import text from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import Icon from './Icon.astro';
+import ProjectVisual from './ProjectVisual.astro';
+import { buildGraph } from '../data/graph';
+import { cv, dict, links, type Lang } from '../data/i18n';
+import { filterTags, projects, sideProjects } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = dict[lang];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const abs = (path: string) => new URL(base + path, Astro.site).href;
+const url = { en: abs(''), fr: abs('fr/') };
+const other: Lang = lang === 'en' ? 'fr' : 'en';
+const cvName = (l: Lang) => cv[l].split('/').pop();
+
+const tags = filterTags.filter((tag) => projects.some((p) => p.tags.includes(tag.id)));
+const tagLabel = (id: string) => filterTags.find((tag) => tag.id === id)!.label[lang];
+const nav = (['about', 'projects', 'skills', 'education', 'contact'] as const).map((id) => ({ id, label: t.nav[id] }));
+
+// Same rule as layout() in main.ts: a lone card at the end of the grid is wide.
+const regular = projects.filter((p) => !p.featured);
+const isWide = (id: string) =>
+  projects.find((p) => p.id === id)!.featured || (regular.length % 2 === 1 && regular.at(-1)!.id === id);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Ridha Lezzar',
+  url: url.en,
+  image: abs('images/portrait.webp'),
+  jobTitle: t.hero.role,
+  email: `mailto:${links.email}`,
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Université Paris-Saclay' },
+  sameAs: [links.github, links.linkedin],
+};
+---
+
+<!doctype html>
+<html lang={lang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="theme-color" content="#0b1016" />
+    <link rel="canonical" href={url[lang]} />
+    <link rel="alternate" hreflang="en" href={url.en} />
+    <link rel="alternate" hreflang="fr" href={url.fr} />
+    <link rel="alternate" hreflang="x-default" href={url.en} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ridha Lezzar" />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={url[lang]} />
+    <meta property="og:image" content={abs(`og-${lang}.png`)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.meta.title} />
+    <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:image" content={abs(`og-${lang}.png`)} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={text} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Before first paint: saved theme, and hide-then-reveal only if scripts really load.
+      (function (r) {
+        try {
+          if (localStorage.getItem('theme') === 'light') r.dataset.theme = 'light';
+        } catch (e) {}
+        r.classList.add('js');
+        setTimeout(function () {
+          if (!r.classList.contains('ready')) r.classList.remove('js');
+        }, 3000);
+      })(document.documentElement);
+    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">{t.skip}</a>
+
+    <header class="header">
+      <div class="bar">
+        <a class="brand" href="#top" aria-label={`Ridha Lezzar, ${t.top.toLowerCase()}`}>Ridha Lezzar</a>
+        <nav id="nav" aria-label={t.nav.label}>
+          {nav.map((n) => <a href={`#${n.id}`}>{n.label}</a>)}
+        </nav>
+        <div class="tools">
+          <a
+            class="tool lang"
+            href={other === 'en' ? base : `${base}fr/`}
+            hreflang={other}
+            lang={other}
+            aria-label={t.otherLang.label}>{t.otherLang.short}</a
+          >
+          <button class="tool" type="button" data-theme-toggle aria-pressed="false" aria-label={t.theme} title={t.theme}>
+            <Icon name="sun" class="i-sun" /><Icon name="moon" class="i-moon" />
+          </button>
+          <button class="tool menu" type="button" data-menu aria-expanded="false" aria-controls="nav" aria-label={t.nav.menu}>
+            <Icon name="menu" class="i-menu" size={20} /><Icon name="close" class="i-close" size={20} />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="hero">
+        <canvas data-graph={JSON.stringify(buildGraph())} aria-hidden="true"></canvas>
+        <div class="hero-in">
+          <div class="hero-text">
+            <h1>Ridha Lezzar</h1>
+            <p class="role">
+              {t.hero.role}
+              <span class="topic">
+                <span class="sr-only">{`, ${t.hero.working} ${t.hero.topics.join(', ')}`}</span>
+                <span aria-hidden="true"
+                  >{t.hero.working} <span class="typed" data-typed={JSON.stringify(t.hero.topics)}>{t.hero.topics[0]}</span></span
+                >
+              </span>
+            </p>
+            <p class="intro">{t.hero.intro}</p>
+            <p class="availability">{t.hero.availability}</p>
+            <div class="actions">
+              <a class="btn primary" href="#projects">{t.hero.ctaProjects}</a>
+              <a class="btn" href={base + cv[lang]} download={cvName(lang)}><Icon name="download" />{t.hero.ctaCv}</a>
+              <a class="btn" href="#contact"><Icon name="mail" />{t.hero.ctaContact}</a>
+            </div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage" data-stage></div>
+            <div class="view">
+              <span id="view-label">{t.hero.graphCaption}</span>
+              <div class="switch" role="group" aria-labelledby="view-label">
+                <button type="button" data-mode="neural" aria-pressed="true">{t.hero.neural}</button>
+                <button type="button" data-mode="symbolic" aria-pressed="false">{t.hero.symbolic}</button>
+              </div>
+              <button
+                class="tool pause"
+                type="button"
+                data-pause
+                data-pause-label={t.hero.pause}
+                data-play={t.hero.play}
+                aria-label={t.hero.pause}
+              >
+                <Icon name="pause" class="i-pause" /><Icon name="play" class="i-play" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="about" class="split" aria-labelledby="h-about">
+        <div class="side reveal">
+          <h2 id="h-about">{t.about.title}</h2>
+          <img
+            class="portrait"
+            src={`${base}images/portrait.webp`}
+            alt={t.about.photoAlt}
+            width="400"
+            height="400"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="reveal">
+          <div class="prose">{t.about.paragraphs.map((p) => <p>{p}</p>)}</div>
+          <dl class="facts">
+            {
+              t.about.facts.map((f) => (
+                <div>
+                  <dt>{f.k}</dt>
+                  <dd>{f.v}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="h-projects">
+        <div class="projects-head reveal">
+          <h2 id="h-projects">{t.projects.title}</h2>
+          <div class="filters" role="group" aria-label={t.projects.filterLabel}>
+            <button type="button" data-filter="all" aria-pressed="true">{t.projects.all}</button>
+            {
+              tags.map((tag) => (
+                <button type="button" data-filter={tag.id} aria-pressed="false">
+                  {tag.label[lang]}
+                </button>
+              ))
+            }
+          </div>
+          <p class="sr-only" role="status" data-count data-many={t.projects.shown} data-one={t.projects.shownOne}></p>
+        </div>
+
+        <div class="cards">
+          {
+            projects.map((p) => (
+              <article
+                class:list={['card', 'reveal', { 'is-wide': isWide(p.id) }]}
+                id={`project-${p.id}`}
+                data-tags={p.tags.join(' ')}
+                data-featured={p.featured ? '' : undefined}
+              >
+                <ProjectVisual id={p.id} lang={lang} base={base} />
+                <div class="card-text">
+                  <h3>{p.title[lang]}</h3>
+                  <p class="context">{p.context[lang]}</p>
+                  <p>{p.summary[lang]}</p>
+                  {p.points && (
+                    <ul class="points">
+                      {p.points.map((pt) => (
+                        <li>{pt[lang]}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {p.result && (
+                    <p class="result">
+                      <strong>{p.result.value[lang]}</strong> {p.result.label[lang]}
+                    </p>
+                  )}
+                  {p.note && <p class="note">{p.note[lang]}</p>}
+                  <p class="stack">
+                    <span class="sr-only">{t.projects.stack} </span>
+                    {p.stack.join(', ')}
+                  </p>
+                  <div class="card-foot">
+                    <a class="repo" href={p.repo} target="_blank" rel="noopener">
+                      {t.projects.code}
+                      <span class="sr-only">
+                        : {p.title[lang]} {t.contact.newTab}
+                      </span>
+                      <Icon name="arrow" size={16} />
+                    </a>
+                    <span class="topics">{p.tags.map(tagLabel).join(' · ')}</span>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+
+        <div class="fun reveal">
+          <h3>{t.projects.sideTitle}</h3>
+          <p>{t.projects.sideIntro}</p>
+          <ul>
+            {
+              sideProjects.map((s) => (
+                <li>
+                  <a href={s.repo} target="_blank" rel="noopener">
+                    {s.title[lang]}
+                    <span class="sr-only"> {t.contact.newTab}</span>
+                    <Icon name="arrow" size={14} />
+                  </a>
+                  <span>{s.desc[lang]}</span>
+                  <small>{s.stack}</small>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section id="skills" class="split" aria-labelledby="h-skills">
+        <h2 id="h-skills" class="side reveal">{t.skills.title}</h2>
+        <dl class="skills">
+          {
+            t.skills.groups.map((g) => (
+              <div class="reveal">
+                <dt>{g.name}</dt>
+                <dd>
+                  <ul>
+                    {g.items.map((s, i) => (
+                      <li style={`--i:${i}`}>{s}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section id="education" class="split" aria-labelledby="h-education">
+        <h2 id="h-education" class="side reveal">{t.education.title}</h2>
+        <ol class="timeline">
+          {
+            t.education.items.map((e) => (
+              <li class:list={['reveal', { current: 'current' in e }]}>
+                <p class="years">{e.years}</p>
+                <h3>{e.degree}</h3>
+                <p class="school">{e.school}</p>
+                {e.detail && <p>{e.detail}</p>}
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section id="contact" class="split" aria-labelledby="h-contact">
+        <h2 id="h-contact" class="side reveal">{t.contact.title}</h2>
+        <div class="reveal">
+          <p class="lead">{t.contact.lead}</p>
+          <div class="mail">
+            <a href={`mailto:${links.email}`}>{links.email}</a>
+            <button
+              class="btn"
+              type="button"
+              data-copy={links.email}
+              data-label={t.contact.copy}
+              data-done={t.contact.copied}
+            >
+              <Icon name="copy" size={16} /><span data-copy-label aria-live="polite">{t.contact.copy}</span>
+            </button>
+          </div>
+          <p class="mail-alt">{t.contact.university}: <a href={`mailto:${links.emailUni}`}>{links.emailUni}</a></p>
+          <div class="actions">
+            <a class="btn" href={links.linkedin} target="_blank" rel="noopener">
+              <Icon name="linkedin" />LinkedIn<span class="sr-only"> {t.contact.newTab}</span>
+            </a>
+            <a class="btn" href={links.github} target="_blank" rel="noopener">
+              <Icon name="github" />GitHub<span class="sr-only"> {t.contact.newTab}</span>
+            </a>
+            <a class="btn" href={base + cv.en} download={cvName('en')}><Icon name="download" />{t.contact.cvEn}</a>
+            <a class="btn" href={base + cv.fr} download={cvName('fr')}><Icon name="download" />{t.contact.cvFr}</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 Ridha Lezzar. {t.footer}</p>
+      <a href="#top">{t.top}</a>
+    </footer>
+
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>
