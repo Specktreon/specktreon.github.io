@@ -20,7 +20,7 @@ const en = {
   meta: {
     title: 'Ridha Lezzar | AI & Machine Learning student',
     description:
-      'Ridha Lezzar, M1 student in Data, Knowledge and Hybrid AI at Université Paris-Saclay. LLM agents, explainable deep learning and data projects. Looking for a 3–4 month AI / ML / data internship from May 2027.',
+      'Ridha Lezzar, M1 student in Data, Knowledge and Hybrid AI at Université Paris-Saclay. LLM agents, explainable deep learning and data projects. Looking for a 3–4 month AI / ML / data internship from May 2027.',
     ogAlt: 'Ridha Lezzar, AI & Machine Learning student, next to a graph of projects and tools',
   },
   skip: 'Skip to content',
@@ -33,7 +33,7 @@ const en = {
     topics: ['LLM agents', 'hybrid AI', 'explainable AI', 'deep learning', 'multi-agent systems'],
     intro:
       "M1 in Data, Knowledge and Hybrid AI at Université Paris-Saclay, after a Master's in Software Engineering. I build AI applications from the model to the API and the interface.",
-    availability: 'Looking for a 3–4 month AI / ML / data internship from May 2027',
+    availability: 'Looking for a 3–4 month AI / ML / data internship from May 2027',
     ctaProjects: 'View projects',
     ctaCv: 'Download CV',
     ctaContact: 'Contact',
@@ -53,7 +53,7 @@ const en = {
     ],
     facts: [
       { k: 'Based in', v: 'Paris area (Gif-sur-Yvette)' },
-      { k: 'Looking for', v: 'AI / ML / data internship, 3–4 months from May 2027' },
+      { k: 'Looking for', v: 'AI / ML / data internship, 3–4 months from May 2027' },
       { k: 'Interests', v: 'Machine learning, deep learning, LLM agents, knowledge graphs, hybrid (neuro-symbolic) AI, explainable AI' },
       { k: 'Languages', v: 'Arabic (native), English (B2, IELTS 6.5), French (B2, TCF)' },
     ],
@@ -113,7 +113,7 @@ const en = {
     lead: 'I am looking for a 3–4 month internship in AI, machine learning or data, starting May 2027. If you have one in mind, or a question about a project, write to me.',
     copy: 'Copy address',
     copied: 'Copied',
-    university: 'University email',
+    university: 'University email:',
     cvEn: 'CV in English (PDF)',
     cvFr: 'CV in French (PDF)',
     newTab: '(opens in a new tab)',
@@ -128,7 +128,7 @@ const fr: Dict = {
   meta: {
     title: 'Ridha Lezzar | Étudiant en IA et machine learning',
     description:
-      "Ridha Lezzar, étudiant en M1 Data, Knowledge and Hybrid AI à l'Université Paris-Saclay. Agents LLM, deep learning explicable et projets data. Recherche un stage de 3 à 4 mois en IA / ML / data à partir de mai 2027.",
+      "Ridha Lezzar, étudiant en M1 Data, Knowledge and Hybrid AI à l'Université Paris-Saclay. Agents LLM, deep learning explicable et projets data. Recherche un stage de 3 à 4 mois en IA / ML / data à partir de mai 2027.",
     ogAlt: "Ridha Lezzar, étudiant en IA et machine learning, à côté d'un graphe de projets et d'outils",
   },
   skip: 'Aller au contenu',
@@ -141,11 +141,11 @@ const fr: Dict = {
     topics: ['les agents LLM', "l'IA hybride", "l'IA explicable", 'le deep learning', 'les systèmes multi-agents'],
     intro:
       "En M1 Data, Knowledge and Hybrid AI à l'Université Paris-Saclay, après un master en génie logiciel. Je construis des applications d'IA, du modèle à l'API et à l'interface.",
-    availability: 'Je recherche un stage de 3 à 4 mois en IA / ML / data à partir de mai 2027',
+    availability: 'Je recherche un stage de 3 à 4 mois en IA / ML / data à partir de mai 2027',
     ctaProjects: 'Voir les projets',
     ctaCv: 'Télécharger le CV',
     ctaContact: 'Contact',
-    graphCaption: 'Mes projets et leurs outils, vus comme',
+    graphCaption: 'Mes projets, vus comme',
     neural: 'un réseau de neurones',
     symbolic: 'un graphe',
     pause: "Mettre l'animation en pause",
@@ -161,7 +161,7 @@ const fr: Dict = {
     ],
     facts: [
       { k: 'Lieu', v: 'Région parisienne (Gif-sur-Yvette)' },
-      { k: 'Recherche', v: 'Stage IA / ML / data, 3 à 4 mois à partir de mai 2027' },
+      { k: 'Recherche', v: 'Stage IA / ML / data, 3 à 4 mois à partir de mai 2027' },
       { k: 'Intérêts', v: "Machine learning, deep learning, agents LLM, graphes de connaissances, IA hybride (neuro-symbolique), IA explicable" },
       { k: 'Langues', v: 'Arabe (langue maternelle), anglais (B2, IELTS 6.5), français (B2, TCF)' },
     ],
@@ -218,10 +218,10 @@ const fr: Dict = {
   },
   contact: {
     title: 'Contact',
-    lead: "Je recherche un stage de 3 à 4 mois en IA, machine learning ou data à partir de mai 2027. Si vous en avez un en tête, ou une question sur un projet, écrivez-moi.",
+    lead: "Je recherche un stage de 3 à 4 mois en IA, machine learning ou data à partir de mai 2027. Si vous en avez un en tête, ou une question sur un projet, écrivez-moi.",
     copy: "Copier l'adresse",
     copied: 'Copié',
-    university: 'E-mail universitaire',
+    university: 'E-mail universitaire :',
     cvEn: 'CV en anglais (PDF)',
     cvFr: 'CV en français (PDF)',
     newTab: '(nouvel onglet)',

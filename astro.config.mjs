@@ -1,4 +1,3 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
 
 // SITE_URL: the public URL once deployed (used for canonical + Open Graph URLs).

@@ -101,7 +101,7 @@ const person = {
             href={other === 'en' ? base : `${base}fr/`}
             hreflang={other}
             lang={other}
-            aria-label={t.otherLang.label}>{t.otherLang.short}</a
+            aria-label={`${t.otherLang.short}, ${t.otherLang.label}`}>{t.otherLang.short}</a
           >
           <button class="tool" type="button" data-theme-toggle aria-pressed="false" aria-label={t.theme} title={t.theme}>
             <Icon name="sun" class="i-sun" /><Icon name="moon" class="i-moon" />
@@ -323,7 +323,7 @@ const person = {
               <Icon name="copy" size={16} /><span data-copy-label aria-live="polite">{t.contact.copy}</span>
             </button>
           </div>
-          <p class="mail-alt">{t.contact.university}: <a href={`mailto:${links.emailUni}`}>{links.emailUni}</a></p>
+          <p class="mail-alt">{t.contact.university} <a href={`mailto:${links.emailUni}`}>{links.emailUni}</a></p>
           <div class="actions">
             <a class="btn" href={links.linkedin} target="_blank" rel="noopener">
               <Icon name="linkedin" />LinkedIn<span class="sr-only"> {t.contact.newTab}</span>

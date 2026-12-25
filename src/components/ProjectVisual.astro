@@ -42,13 +42,13 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
         <path class="wire" d="M50 74H430" />
         {steps.map((s, i) => (
           <g>
-            <circle class:list={['node', { solid: i === 3 }]} cx={50 + i * 95} cy="74" r="13" />
+            <circle class:list={['node', { solid: i === 2 }]} cx={50 + i * 95} cy="74" r="13" />
             <text x={50 + i * 95} y="42" text-anchor="middle">
               {s}
             </text>
           </g>
         ))}
-        <path class="wire dash" d="M335 87V132" />
+        <path class="wire dash" d="M240 87V132" />
         <g>
           <rect class="box" x="30" y="134" width="420" height="58" rx="10" />
           <text x="50" y="169">
@@ -56,7 +56,7 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
           </text>
           <path class="ok" d="M412 163l7 7 14-15" />
         </g>
-        <g class="dim">
+        <g>
           <rect class="box" x="30" y="206" width="420" height="58" rx="10" />
           <text x="50" y="241">
             {t('Quote not found: claim dropped', 'Citation introuvable : écartée')}
@@ -314,9 +314,6 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
   .fork {
     stroke: var(--coral);
   }
-  .dim text {
-    text-decoration: line-through;
-  }
   .wave,
   .layer,
   .bar-mine {
@@ -340,6 +337,17 @@ const dots = Array.from({ length: 100 }, (_, i) => i);
   }
   .person.served.best {
     fill: var(--teal);
+  }
+  @media (max-width: 760px) {
+    .visual {
+      padding: 0.75rem 0.4rem;
+    }
+    text {
+      font-size: 18.5px;
+    }
+    .small {
+      font-size: 16.5px;
+    }
   }
   .cells {
     display: grid;

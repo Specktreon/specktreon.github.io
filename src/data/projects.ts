@@ -115,8 +115,8 @@ export const projects: Project[] = [
         fr: "Si le réseau coupe, le téléphone garde l'audio et le renvoie ensuite.",
       },
       {
-        en: 'In a short local load test, 300 viewers received every line, in about 39 ms at the 95th percentile (speech recognition time excluded).',
-        fr: "Lors d'un court test de charge local, 300 spectateurs ont reçu chaque ligne, en 39 ms environ au 95e centile (hors temps de reconnaissance vocale).",
+        en: 'In a short local load test, 300 viewers received every line, in about 39 ms at the 95th percentile (speech recognition time excluded).',
+        fr: "Lors d'un court test de charge local, 300 spectateurs ont reçu chaque ligne, en 39 ms environ au 95e centile (hors temps de reconnaissance vocale).",
       },
     ],
     stack: ['Python', 'FastAPI', 'Whisper', 'Ollama', 'Redis', 'Supabase', 'Next.js', 'Playwright'],
@@ -187,7 +187,7 @@ export const projects: Project[] = [
       value: { en: '58.3% → 86.3%', fr: '58,3 % → 86,3 %' },
       label: {
         en: 'of passengers served once rides are shared (10 seeds). Same service with 12 taxis instead of 20, and 41% less driving',
-        fr: 'de passagers servis grâce au partage (10 graines). Même service avec 12 taxis au lieu de 20 et 41 % de trajets en moins',
+        fr: 'de passagers servis grâce au partage (10 graines). Même service avec 12 taxis au lieu de 20 et 41 % de kilomètres en moins',
       },
     },
     stack: ['Python', 'Mesa', 'Solara', 'pytest'],

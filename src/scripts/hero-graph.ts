@@ -28,6 +28,7 @@ export function initHeroGraph(hero: HTMLElement) {
   let h = 0;
   let box = { x: 0, y: 0, w: 0, h: 0 };
   let small = false;
+  let compact = false; // too little room for the tool labels
   let coral = [255, 148, 104];
   let teal = [92, 224, 198];
   let ink = [232, 238, 240];
@@ -71,10 +72,35 @@ export function initHeroGraph(hero: HTMLElement) {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
     const px = small ? 34 : 56;
     const py = small ? 18 : 40;
-    box = { x: s.left - r.left + px, y: s.top - r.top + py, w: s.width - px * 2, h: s.height - py * 2 };
+    const bh = s.height - py * 2;
+    const bw = Math.min(s.width - px * 2, bh * 1.25); // keeps the graph readable on wide, short stages
+    box = { x: s.left - r.left + (s.width - bw) / 2, y: s.top - r.top + py, w: bw, h: bh };
+    compact = bh < 460;
   }
 
   const rgba = (c: number[], a: number) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+
+  /** One path for all the edges, then a second pass for those near the pointer. */
+  function edges(set: [number, number][], color: number[], width: number, alpha: number, extra: number) {
+    const c = ctx!;
+    c.lineWidth = width;
+    c.strokeStyle = rgba(color, alpha);
+    c.beginPath();
+    for (const [a, b] of set) {
+      c.moveTo(xy[a][0], xy[a][1]);
+      c.lineTo(xy[b][0], xy[b][1]);
+    }
+    c.stroke();
+    for (const [a, b] of set) {
+      const lit = Math.max(glow[a], glow[b]);
+      if (lit < 0.03) continue;
+      c.strokeStyle = rgba(color, lit * extra);
+      c.beginPath();
+      c.moveTo(xy[a][0], xy[a][1]);
+      c.lineTo(xy[b][0], xy[b][1]);
+      c.stroke();
+    }
+  }
 
   function draw(now: number) {
     const c = ctx!;
@@ -98,28 +124,8 @@ export function initHeroGraph(hero: HTMLElement) {
       xy[i][1] = y;
     });
 
-    c.lineWidth = 1;
-    if (phase < 0.98) {
-      for (const [a, b] of data.dense) {
-        const lit = Math.max(glow[a], glow[b]);
-        c.strokeStyle = rgba(main, (0.1 + lit * 0.45) * (1 - phase));
-        c.beginPath();
-        c.moveTo(xy[a][0], xy[a][1]);
-        c.lineTo(xy[b][0], xy[b][1]);
-        c.stroke();
-      }
-    }
-    if (phase > 0.02) {
-      c.lineWidth = 1.25;
-      for (const [a, b] of data.links) {
-        const lit = Math.max(glow[a], glow[b]);
-        c.strokeStyle = rgba(main, (0.38 + lit * 0.6) * phase);
-        c.beginPath();
-        c.moveTo(xy[a][0], xy[a][1]);
-        c.lineTo(xy[b][0], xy[b][1]);
-        c.stroke();
-      }
-    }
+    if (phase < 0.98) edges(data.dense, main, 1, 0.1 * (1 - phase), 0.45 * (1 - phase));
+    if (phase > 0.02) edges(data.links, main, 1.25, 0.38 * phase, 0.6 * phase);
 
     if (!paused) {
       for (const p of pulses) {
@@ -162,14 +168,14 @@ export function initHeroGraph(hero: HTMLElement) {
     c.textAlign = 'center';
     data.nodes.forEach((n, i) => {
       const hot = Math.max(glow[i], ...near[i].map((j) => (glow[j] > 0.45 ? glow[j] * 0.9 : 0)));
-      const base = n.p ? phase : small ? 0 : phase * 0.72;
+      const base = n.p ? phase : compact ? 0 : phase * 0.72;
       const alpha = Math.max(base, small ? 0 : hot);
       if (alpha < 0.03) return;
       const size = n.p ? (small ? 12 : 14) : 12.5;
       c.font = `${n.p ? 650 : 450} ${size}px "Hanken Grotesk Variable", sans-serif`;
       const half = c.measureText(n.l).width / 2;
       const x = Math.min(Math.max(xy[i][0], half + 6), w - half - 6);
-      const y = xy[i][1] - (n.p ? 16 : 11);
+      const y = xy[i][1] + (n.d[compact ? 1 : 0] < 0 ? -(n.p ? 16 : 11) : n.p ? 27 : 20);
       c.lineWidth = 4;
       c.lineJoin = 'round';
       c.strokeStyle = rgba(paper, alpha * 0.85);

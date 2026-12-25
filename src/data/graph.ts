@@ -4,7 +4,8 @@
 import { projects } from './projects';
 
 export interface GraphData {
-  nodes: { l: string; p: 0 | 1; id?: string; n: [number, number]; s: [number, number] }[];
+  /** l label, p project?, n neural and s symbolic position, d label side (-1 above, 1 below) on [desktop, phone]. */
+  nodes: { l: string; p: 0 | 1; n: [number, number]; s: [number, number]; d: [number, number] }[];
   /** Relations "project uses tool". */
   links: [number, number][];
   /** Dense connections between neighbouring layers. */
@@ -12,6 +13,38 @@ export interface GraphData {
 }
 
 const round = (v: number) => Math.round(v * 1000) / 1000;
+
+/** Puts each label above or below its node, wherever it covers less. */
+function labelSides(unit: number[][], labels: string[], T: number, w: number, h: number, gap: number, projectsOnly: boolean) {
+  type Box = [number, number, number, number];
+  const at = unit.map(([x, y]) => [x * w, y * h]);
+  const taken: Box[] = at.map(([x, y], i) => {
+    const r = i >= T ? 10 : 6;
+    return [x - r, y - r, x + r, y + r];
+  });
+  const side = labels.map(() => -1);
+  const order = labels.map((_, i) => i).sort((a, b) => Number(b >= T) - Number(a >= T));
+  for (const i of order) {
+    if (projectsOnly && i < T) continue;
+    const half = (labels[i].length * (i >= T ? 7.4 : 6.4)) / 2;
+    const top = i >= T ? gap + 5 : gap;
+    const boxes = [-1, 1].map((d): Box => {
+      const y = at[i][1] + d * top;
+      return d < 0 ? [at[i][0] - half, y - 12, at[i][0] + half, y + 2] : [at[i][0] - half, y, at[i][0] + half, y + 14];
+    });
+    const cost = boxes.map((b) =>
+      taken.reduce((sum, o, j) => {
+        if (j === i) return sum;
+        const ox = Math.min(b[2], o[2]) - Math.max(b[0], o[0]);
+        const oy = Math.min(b[3], o[3]) - Math.max(b[1], o[1]);
+        return sum + (ox > 0 && oy > 0 ? ox * oy : 0);
+      }, 0),
+    );
+    side[i] = cost[1] < cost[0] ? 1 : -1;
+    taken.push(boxes[side[i] < 0 ? 0 : 1]);
+  }
+  return side;
+}
 
 export function buildGraph(): GraphData {
   const tools = [...new Set(projects.flatMap((p) => p.graph))];
@@ -79,13 +112,17 @@ export function buildGraph(): GraphData {
   const ys = pos.map((p) => p[1]);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
 
+  const unit = pos.map((p) => [(p[0] - x0) / (x1 - x0), (p[1] - y0) / (y1 - y0)]);
+  const desktop = labelSides(unit, labels, T, 500, 590, 11, false);
+  const phone = labelSides(unit, labels, T, 282, 304, 8, true);
+
   return {
     nodes: labels.map((l, i) => ({
       l,
       p: i >= T ? 1 : 0,
-      ...(i >= T ? { id: projects[i - T].id } : {}),
       n: [round(neural[i][0]), round(neural[i][1])],
-      s: [round((pos[i][0] - x0) / (x1 - x0)), round((pos[i][1] - y0) / (y1 - y0))],
+      s: [round(unit[i][0]), round(unit[i][1])],
+      d: [desktop[i], phone[i]],
     })),
     links,
     dense,
