@@ -28,7 +28,6 @@ jobs:
       - run: pnpm build
         env:
           # Repository variables (Settings → Secrets and variables → Actions → Variables).
-          PUBLIC_FORMSPREE_ID: ${{ vars.PUBLIC_FORMSPREE_ID }}
           SITE_URL: ${{ vars.SITE_URL }}
           BASE_PATH: ${{ vars.BASE_PATH }}
       - uses: actions/upload-pages-artifact@v3

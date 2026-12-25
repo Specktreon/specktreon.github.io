@@ -1,0 +1,24 @@
+/* Self-hosted variable fonts (SIL OFL). Latin only: enough for English and French. */
+@font-face {
+  font-family: 'Bricolage Grotesque Variable';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Hanken Grotesk Variable';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+}
+/* System fonts resized to limit the jump when the real fonts arrive. */
+@font-face {
+  font-family: 'Bricolage Fallback';
+  src: local('Arial Bold'), local('Arial');
+  size-adjust: 94%;
+}
+@font-face {
+  font-family: 'Hanken Fallback';
+  src: local('Arial');
+  size-adjust: 97%;
+}

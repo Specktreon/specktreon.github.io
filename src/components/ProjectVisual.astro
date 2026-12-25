@@ -1,359 +1,410 @@
 ---
-// Illustrative mini-mockups for projects without screenshots.
-// Sized in container-query units (cqw) so they scale with the card.
-import type { Project } from '../data/site';
-import Photo from './Photo.astro';
+// One small figure per project, drawn from what the repository documents:
+// real results where they exist, otherwise the real structure of the system.
+import type { Lang } from '../data/i18n';
 
 interface Props {
-  project: Project;
+  id: string;
+  lang: Lang;
+  base: string;
 }
-const { project: p } = Astro.props;
+const { id, lang, base } = Astro.props;
+const t = (en: string, fr: string) => (lang === 'fr' ? fr : en);
+const num = (v: number) => (lang === 'fr' ? v.toFixed(2).replace('.', ',') : v.toFixed(2));
+
+// bacterial-gene-expression/README.md, "Results": organisers' baseline and v3, local evaluation.
+const regions = [
+  { name: t('Unseen pair', 'Paire inconnue'), base: 7.733, mine: 6.699 },
+  { name: t('New experiment', 'Nouvelle expérience'), base: 7.851, mine: 7.42 },
+  { name: t('New gene', 'Nouveau gène'), base: 10.15, mine: 7.348 },
+];
+const barW = (v: number) => (v / 10.4) * 380;
+
+const steps = [
+  t('Plan', 'Planifier'),
+  t('Search', 'Chercher'),
+  t('Analyse', 'Analyser'),
+  t('Verify', 'Vérifier'),
+  t('Report', 'Rédiger'),
+];
+const seats = [0, 1, 2, 3, 4].map((i) => {
+  const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+  const f = a + Math.PI / 5;
+  return { x: 240 + Math.cos(a) * 104, y: 152 + Math.sin(a) * 104, fx: 240 + Math.cos(f) * 58, fy: 152 + Math.sin(f) * 58, f };
+});
+const dots = Array.from({ length: 100 }, (_, i) => i);
 ---
 
-<div class="visual" aria-hidden={p.visual !== 'image' ? 'true' : undefined}>
+<div class:list={['visual', `v-${id}`]} aria-hidden="true">
   {
-    p.visual === 'image' && p.image && (
-      <Photo src={p.image} alt={`Screenshot of ${p.name}`} placeholder={`Screenshot — ${p.name}`} />
+    id === 'deepresearch' && (
+      <svg viewBox="0 0 480 280">
+        <path class="wire" d="M50 74H430" />
+        {steps.map((s, i) => (
+          <g>
+            <circle class:list={['node', { solid: i === 2 }]} cx={50 + i * 95} cy="74" r="13" />
+            <text x={50 + i * 95} y="42" text-anchor="middle">
+              {s}
+            </text>
+          </g>
+        ))}
+        <path class="wire dash" d="M240 87V132" />
+        <g>
+          <rect class="box" x="30" y="134" width="420" height="58" rx="10" />
+          <text x="50" y="169">
+            {t('Quote found in the source', 'Citation retrouvée dans la source')}
+          </text>
+          <path class="ok" d="M412 163l7 7 14-15" />
+        </g>
+        <g>
+          <rect class="box" x="30" y="206" width="420" height="58" rx="10" />
+          <text x="50" y="241">
+            {t('Quote not found: claim dropped', 'Citation introuvable : écartée')}
+          </text>
+          <path class="no" d="M414 227l16 16m0-16l-16 16" />
+        </g>
+      </svg>
     )
   }
 
   {
-    p.visual === 'dishly' && (
-      <div class="window">
-        <div class="bar">
-          <span class="dot" />
-          <span class="dot" />
-          <span class="dot" />
-          <span class="url" />
-        </div>
-        <div style="padding:3cqw 3.5cqw;display:flex;flex-direction:column;gap:3cqw;">
-          <div style="display:flex;align-items:center;gap:2cqw;">
-            <span style="font-weight:800;font-size:3cqw;letter-spacing:-0.03em;color:oklch(0.55 0.16 45);">Dishly</span>
-            <span style="flex:1;height:5cqw;border-radius:3cqw;border:1px solid #e6e4e3;display:flex;align-items:center;padding:0 2cqw;font-size:2cqw;color:#555;">
-              chicken
-            </span>
-            <span style="height:5cqw;padding:0 2.6cqw;border-radius:3cqw;background:oklch(0.55 0.16 45);color:#fff;font-size:1.9cqw;font-weight:700;display:flex;align-items:center;">
-              Search
-            </span>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2.2cqw;">
-            {[
-              ['Chicken Curry', 'Indian · 35 min', 'oklch(0.78 0.12 70),oklch(0.62 0.15 45)'],
-              ['Teriyaki Chicken', 'Japanese · 25 min', 'oklch(0.7 0.1 30),oklch(0.5 0.12 25)'],
-              ['Chicken Fajitas', 'Mexican · 30 min', 'oklch(0.8 0.11 110),oklch(0.6 0.12 140)'],
-            ].map(([t, s, g]) => (
-              <div style="display:flex;flex-direction:column;gap:1cqw;">
-                <div style={`aspect-ratio:4/3;border-radius:1.6cqw;background:linear-gradient(135deg,${g});`} />
-                <span style="font-size:1.8cqw;font-weight:700;">{t}</span>
-                <span style="font-size:1.5cqw;color:#888;">{s}</span>
-              </div>
-            ))}
-            {[
-              'oklch(0.82 0.08 85),oklch(0.66 0.1 60)',
-              'oklch(0.75 0.09 20),oklch(0.58 0.13 35)',
-              'oklch(0.8 0.08 150),oklch(0.62 0.1 160)',
-            ].map((g) => (
-              <div style={`aspect-ratio:4/3;border-radius:1.6cqw;background:linear-gradient(135deg,${g});`} />
-            ))}
-          </div>
-        </div>
+    id === 'protomed' && (
+      <div class="cells">
+        <figure>
+          <img src={`${base}images/cell-query.webp`} alt="" width="326" height="326" loading="lazy" decoding="async" />
+          <figcaption>{t('This cell…', 'Cette cellule…')}</figcaption>
+        </figure>
+        <figure>
+          <img src={`${base}images/cell-prototype.webp`} alt="" width="326" height="326" loading="lazy" decoding="async" />
+          <figcaption>{t('…looks like that one', '…ressemble à celle-ci')}</figcaption>
+        </figure>
+        <small>{t('Images: BloodMNIST, CC BY 4.0', 'Images : BloodMNIST, CC BY 4.0')}</small>
       </div>
     )
   }
 
   {
-    p.visual === 'voyageo' && (
-      <div class="window">
-        <div class="bar">
-          <span class="dot" />
-          <span class="dot" />
-          <span class="dot" />
-          <span class="url" />
-        </div>
-        <div style="flex:1;display:flex;min-height:0;">
-          <div style="width:30%;padding:2.6cqw;display:flex;flex-direction:column;gap:1.8cqw;border-right:1px solid #eee;">
-            <span style="font-weight:800;font-size:2.8cqw;letter-spacing:-0.03em;color:oklch(0.48 0.12 240);">Voyageo</span>
-            {[
-              ['Paris → Lyon', 'Sat · 3 seats left', true],
-              ['Lyon → Marseille', 'Sun · 1 seat left', false],
-              ['Nice → Genoa', 'Mon · 2 seats left', false],
-            ].map(([t, s, active]) => (
-              <div
-                style={`padding:1.6cqw;border-radius:1.4cqw;display:flex;flex-direction:column;gap:0.6cqw;${active ? 'background:oklch(0.95 0.03 240);' : 'border:1px solid #eee;'}`}
-              >
-                <span style="font-size:1.8cqw;font-weight:700;">{t}</span>
-                <span style="font-size:1.5cqw;color:#777;">{s}</span>
-              </div>
+    id === 'lecture' && (
+      <svg viewBox="0 0 480 280">
+        <rect class="box" x="24" y="52" width="82" height="150" rx="16" />
+        {[18, 40, 26, 54, 34, 20].map((h, i) => (
+          <rect class="wave" x={39 + i * 9.5} y={127 - h / 2} width="4.5" height={h} rx="2" style={`--i:${i}`} />
+        ))}
+        <text x="66" y="232" text-anchor="middle">
+          {t("Teacher's phone", 'Téléphone')}
+        </text>
+        <path class="wire dash flow" d="M112 127H186" />
+        <rect class="box strong" x="190" y="94" width="100" height="66" rx="12" />
+        <text x="240" y="133" text-anchor="middle" class="bold">
+          Whisper
+        </text>
+        <text x="240" y="232" text-anchor="middle">
+          {t('Runs locally', 'En local')}
+        </text>
+        <path class="wire dash flow" d="M294 112C330 90 330 66 358 66M294 127H358M294 142C330 164 330 188 358 188" />
+        {['English', 'Français', 'العربية'].map((l, i) => (
+          <g>
+            <rect class="box" x="362" y={43 + i * 61} width="94" height="46" rx="10" />
+            <text x="409" y={72 + i * 61} text-anchor="middle">
+              {l}
+            </text>
+          </g>
+        ))}
+        <text x="409" y="244" text-anchor="middle">
+          {t('Students', 'Étudiants')}
+        </text>
+      </svg>
+    )
+  }
+
+  {
+    id === 'gene' && (
+      <svg viewBox="0 0 480 300">
+        <text x="24" y="28" class="bold">
+          {t('Error by type of unknown (NB-NLL)', "Erreur par type d'inconnu (NB-NLL)")}
+        </text>
+        {regions.map((r, i) => (
+          <g transform={`translate(24 ${50 + i * 74})`}>
+            <text y="12">{r.name}</text>
+            <rect class="bar-base" y="22" width={barW(r.base)} height="13" rx="3" />
+            <text x={barW(r.base) + 8} y="33" class="small">
+              {num(r.base)}
+            </text>
+            <rect class="bar-mine" y="39" width={barW(r.mine)} height="13" rx="3" />
+            <text x={barW(r.mine) + 8} y="51" class="small bold">
+              {num(r.mine)}
+            </text>
+          </g>
+        ))}
+        <rect class="bar-base" x="24" y="279" width="12" height="12" rx="2" />
+        <text x="42" y="290" class="small">
+          Baseline
+        </text>
+        <rect class="bar-mine" x="124" y="279" width="12" height="12" rx="2" />
+        <text x="142" y="290" class="small">
+          {t('My model (lower is better)', 'Mon modèle (plus bas = mieux)')}
+        </text>
+      </svg>
+    )
+  }
+
+  {
+    id === 'alzheimer' && (
+      <svg viewBox="0 0 480 300">
+        {[0, 1, 2].map((i) => (
+          <g transform={`translate(${24 + i * 9} ${34 + i * 9})`}>
+            <rect class="box" width="86" height="86" rx="8" />
+            <ellipse class="brain" cx="43" cy="43" rx="25" ry="31" />
+            <path class="wire" d="M43 14V72" />
+          </g>
+        ))}
+        <text x="76" y="162" text-anchor="middle">
+          {t('ADNI scans', 'Images ADNI')}
+        </text>
+        <rect class="box strong" x="28" y="196" width="96" height="50" rx="10" />
+        <text x="76" y="227" text-anchor="middle" class="bold">
+          GAN
+        </text>
+        <text x="80" y="272" text-anchor="middle">
+          {t('synthetic scans', 'images de synthèse')}
+        </text>
+        <path class="wire" d="M136 94C166 94 166 150 188 150M126 221C166 221 166 150 188 150" />
+        {[0, 1, 2].map((i) => (
+          <rect class="layer" x={194 + i * 36} y={92 + i * 18} width="24" height={116 - i * 36} rx="4" />
+        ))}
+        <rect class="layer" x="304" y="112" width="9" height="76" rx="3" />
+        <text x="254" y="242" text-anchor="middle">
+          CNN
+        </text>
+        {['AD', 'MCI', 'CN'].map((c, i) => (
+          <g>
+            <path class="wire" d={`M313 150C344 150 344 ${87 + i * 63} 366 ${87 + i * 63}`} />
+            <rect class="box" x="368" y={64 + i * 63} width="84" height="46" rx="10" />
+            <text x="410" y={93 + i * 63} text-anchor="middle" class="bold">
+              {c}
+            </text>
+          </g>
+        ))}
+      </svg>
+    )
+  }
+
+  {
+    id === 'taxi' && (
+      <svg viewBox="0 0 480 290">
+        {[
+          { x: 30, n: 58, name: t('One ride each', 'Sans partage') },
+          { x: 260, n: 86, name: t('Shared rides', 'Courses partagées') },
+        ].map((g, k) => (
+          <g>
+            {dots.map((i) => (
+              <circle
+                class:list={['person', { served: i < g.n, best: k === 1 }]}
+                cx={g.x + 9 + (i % 10) * 20}
+                cy={28 + Math.floor(i / 10) * 20}
+                r="6"
+              />
             ))}
-          </div>
-          <div style="flex:1;position:relative;background:oklch(0.95 0.025 140);overflow:hidden;">
-            <div style="position:absolute;right:-10cqw;bottom:-14cqw;width:34cqw;height:30cqw;border-radius:50%;background:oklch(0.88 0.05 230);" />
-            <div style="position:absolute;left:-5%;top:38%;width:110%;height:1cqw;background:#fff;transform:rotate(-12deg);" />
-            <div style="position:absolute;left:30%;top:-10%;width:0.8cqw;height:120%;background:#fff;transform:rotate(18deg);" />
-            <div style="position:absolute;left:-5%;top:72%;width:80%;height:0.6cqw;background:#fff;transform:rotate(6deg);" />
-            <div style="position:absolute;left:24%;top:30%;width:38%;border-top:0.5cqw dashed oklch(0.48 0.12 240);transform:rotate(28deg);transform-origin:left;" />
-            <span class="pin" style="left:22%;top:26%;" />
-            <span class="pin" style="left:52%;top:52%;" />
-            <span style="position:absolute;left:70%;top:20%;width:2.4cqw;height:2.4cqw;border-radius:50%;background:oklch(0.48 0.12 240);border:0.5cqw solid #fff;" />
-            <div style="position:absolute;left:57%;top:36%;padding:1.2cqw 1.8cqw;border-radius:1.2cqw;background:#fff;box-shadow:0 1cqw 3cqw rgba(0,0,0,.15);font-size:1.6cqw;font-weight:700;white-space:nowrap;">
-              Lyon · 3 travellers
-            </div>
-          </div>
-        </div>
-      </div>
+            <text x={g.x} y="244" class="bold">
+              {g.name}
+            </text>
+          </g>
+        ))}
+        <text x="30" y="274" class="small">
+          {t('Passengers served out of 100 (rounded)', 'Passagers servis sur 100 (arrondi)')}
+        </text>
+      </svg>
     )
   }
 
   {
-    p.visual === 'phd' && (
-      <div class="window" style="flex-direction:row;">
-        <div style="width:12cqw;flex:none;background:#201e1d;padding:2.4cqw 2cqw;display:flex;flex-direction:column;gap:2cqw;">
-          <span style="font-size:2.2cqw;font-weight:800;color:#fff;">PhD</span>
-          <span style="height:1.2cqw;width:80%;border-radius:1cqw;background:rgba(255,255,255,.5);" />
-          <span style="height:1.2cqw;width:65%;border-radius:1cqw;background:rgba(255,255,255,.22);" />
-          <span style="height:1.2cqw;width:72%;border-radius:1cqw;background:rgba(255,255,255,.22);" />
-          <span style="height:1.2cqw;width:58%;border-radius:1cqw;background:rgba(255,255,255,.22);" />
-        </div>
-        <div style="flex:1;padding:2.6cqw 3cqw;display:flex;flex-direction:column;gap:2.2cqw;min-width:0;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:2.6cqw;font-weight:800;letter-spacing:-0.02em;">Candidates</span>
-            <span style="padding:0.9cqw 1.8cqw;border-radius:1cqw;background:oklch(0.5 0.1 165);color:#fff;font-size:1.6cqw;font-weight:700;">
-              + Register
-            </span>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw;">
-            {[
-              ['Registered', '128'],
-              ['In review', '24'],
-              ['Defended', '9'],
-            ].map(([l, n]) => (
-              <div style="padding:1.6cqw;border-radius:1.2cqw;background:#f5f4f4;">
-                <span style="display:block;font-size:1.4cqw;color:#777;">{l}</span>
-                <span style="font-size:3cqw;font-weight:800;">{n}</span>
-              </div>
-            ))}
-          </div>
-          <div style="display:flex;flex-direction:column;font-size:1.6cqw;">
-            <div class="row" style="padding:1cqw 0;color:#888;border-bottom:1px solid #eee;">
-              <span>Name</span>
-              <span>Field</span>
-              <span>Status</span>
-            </div>
-            {[
-              ['A. Benali', 'Computer Sci.', 'Accepted', 'oklch(0.94 0.05 150)', 'oklch(0.42 0.12 150)'],
-              ['S. Haddad', 'Mathematics', 'In review', 'oklch(0.95 0.05 85)', 'oklch(0.45 0.1 70)'],
-              ['M. Kaci', 'Physics', 'Submitted', '#f1f0f0', '#555'],
-            ].map(([n, f, s, bg, fg], i) => (
-              <div class="row" style={`padding:1.2cqw 0;${i < 2 ? 'border-bottom:1px solid #f1f1f1;' : ''}`}>
-                <span style="font-weight:600;">{n}</span>
-                <span>{f}</span>
-                <span style={`justify-self:start;padding:0.4cqw 1.2cqw;border-radius:2cqw;background:${bg};color:${fg};`}>{s}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  {
-    p.visual === 'alzheimer' && (
-      <div
-        class="window"
-        style="background:#1d1b1a;box-shadow:0 2cqw 6cqw rgba(0,0,0,.18);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:2cqw;line-height:1.75;color:#cfcac7;"
-      >
-        <div class="bar" style="border-bottom-color:#2e2b2a;">
-          <span class="dot" style="background:#4a4644;" />
-          <span class="dot" style="background:#4a4644;" />
-          <span class="dot" style="background:#4a4644;" />
-          <span style="margin-left:2cqw;font-size:1.6cqw;color:#8a8482;">train.py — ADNI PET</span>
-        </div>
-        <div style="padding:2.6cqw 3.4cqw;display:flex;flex-direction:column;">
-          <span>
-            <span style="color:oklch(0.75 0.14 150);">$</span> python train.py --classes AD MCI CN
-          </span>
-          <span style="color:#8a8482;">Loading PET volumes (DICOM)…</span>
-          <span style="color:#8a8482;">Balancing classes with GAN samples…</span>
-          <span>
-            Training custom CNN <span style="color:#6d6866;">━━━━━━━━━━━━━━━━</span> done
-          </span>
-          <span>Evaluating on held-out test set…</span>
-          <span style="margin-top:1.2cqw;font-size:3.4cqw;font-weight:700;color:#fff;">
-            accuracy <span style="color:oklch(0.7 0.19 35);">98.39%</span>
-          </span>
-        </div>
-      </div>
-    )
-  }
-
-  {
-    p.visual === 'gene' && (
-      <div class="window" style="padding:3.4cqw 4cqw 0;gap:1cqw;">
-        <span style="font-size:2.4cqw;font-weight:800;letter-spacing:-0.02em;">NB negative log-likelihood</span>
-        <span style="font-size:1.7cqw;color:#888;">Lower is better · 78M gene–experiment pairs · 88 species</span>
-        <div style="flex:1;display:flex;align-items:flex-end;gap:8cqw;padding:0 8cqw;border-bottom:1px solid #ddd;margin-top:2cqw;">
-          <div class="barcol">
-            <span style="font-size:2.4cqw;font-weight:700;color:#777;">8.58</span>
-            <div style="width:100%;height:85%;border-radius:1.2cqw 1.2cqw 0 0;background:#d9d6d5;" />
-          </div>
-          <div class="barcol">
-            <span style="font-size:2.4cqw;font-weight:700;color:var(--accent-700);">7.16</span>
-            <div style="width:100%;height:71%;border-radius:1.2cqw 1.2cqw 0 0;background:var(--accent);" />
-          </div>
-        </div>
-        <div style="display:flex;gap:8cqw;padding:1.2cqw 8cqw 2.4cqw;font-size:1.8cqw;color:#666;">
-          <span style="flex:1;text-align:center;">Baseline</span>
-          <span style="flex:1;text-align:center;font-weight:700;color:#201e1d;">My model</span>
-        </div>
-      </div>
-    )
-  }
-
-  {
-    p.visual === 'taxi' && (
-      <Fragment>
-        <div class="streets" />
-        <span class="taxi" style="left:11.2cqw;top:6cqw;" />
-        <span class="taxi" style="left:34cqw;top:23.6cqw;" />
-        <span class="taxi v" style="left:23.6cqw;top:40cqw;" />
-        <span class="taxi v" style="left:47.6cqw;top:9cqw;" />
-        <span class="pax" style="left:16cqw;top:23.4cqw;" />
-        <span class="pax" style="left:29cqw;top:11cqw;" />
-        <span class="pax" style="left:40cqw;top:47cqw;" />
-        <span class="pax" style="left:6cqw;top:35.4cqw;" />
-        <div style="position:absolute;right:5cqw;top:6cqw;bottom:6cqw;width:38cqw;background:#fff;border-radius:2cqw;box-shadow:0 2cqw 5cqw rgba(0,0,0,.14);padding:3cqw;display:flex;flex-direction:column;gap:2.4cqw;">
-          <span style="font-size:2.3cqw;font-weight:800;letter-spacing:-0.02em;">Passengers served</span>
-          <div style="display:flex;flex-direction:column;gap:0.8cqw;">
-            <div style="display:flex;justify-content:space-between;font-size:1.7cqw;">
-              <span>Ride sharing</span>
-              <strong>86.3%</strong>
-            </div>
-            <div class="track">
-              <div style="height:100%;width:86.3%;border-radius:1cqw;background:var(--accent);" />
-            </div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:0.8cqw;">
-            <div style="display:flex;justify-content:space-between;font-size:1.7cqw;color:#777;">
-              <span>Baseline</span>
-              <strong>58.3%</strong>
-            </div>
-            <div class="track">
-              <div style="height:100%;width:58.3%;border-radius:1cqw;background:#cfcbca;" />
-            </div>
-          </div>
-          <div style="margin-top:auto;display:flex;flex-direction:column;gap:0.8cqw;font-size:1.6cqw;color:#666;">
-            <span style="display:flex;align-items:center;gap:1cqw;">
-              <span style="width:2cqw;height:1.3cqw;border-radius:0.3cqw;background:oklch(0.82 0.16 90);border:0.3cqw solid #201e1d;" />
-              Taxi agent
-            </span>
-            <span style="display:flex;align-items:center;gap:1cqw;">
-              <span style="width:1.4cqw;height:1.4cqw;border-radius:50%;background:var(--accent);" />
-              Passenger agent
-            </span>
-          </div>
-        </div>
-      </Fragment>
+    id === 'dining' && (
+      <svg viewBox="0 0 480 290">
+        <circle class="box" cx="240" cy="152" r="76" />
+        {seats.map((s, i) => (
+          <g>
+            <circle class:list={['node', { solid: i === 0 || i === 2 }]} cx={s.x} cy={s.y} r="21" />
+            <text x={s.x} y={s.y + 6} text-anchor="middle" class:list={['bold', { inv: i === 0 || i === 2 }]}>
+              {i}
+            </text>
+            <line
+              class="fork"
+              x1={s.fx - Math.cos(s.f) * 12}
+              y1={s.fy - Math.sin(s.f) * 12}
+              x2={s.fx + Math.cos(s.f) * 12}
+              y2={s.fy + Math.sin(s.f) * 12}
+            />
+          </g>
+        ))}
+        <circle class="node solid" cx="24" cy="32" r="7" />
+        <text x="40" y="37" class="small">
+          {t('eating', 'mange')}
+        </text>
+        <circle class="node" cx="24" cy="58" r="7" />
+        <text x="40" y="63" class="small">
+          {t('waiting', 'attend')}
+        </text>
+      </svg>
     )
   }
 </div>
 
 <style>
   .visual {
-    aspect-ratio: 16 / 10;
-    border-radius: 14px;
-    overflow: hidden;
-    background: var(--fill);
-    container-type: inline-size;
-    position: relative;
-  }
-  .window {
-    position: absolute;
-    inset: 6cqw 6cqw 0;
-    background: #fff;
-    border-radius: 2cqw 2cqw 0 0;
-    box-shadow: 0 2cqw 6cqw rgba(0, 0, 0, 0.12);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  .bar {
-    height: 5cqw;
-    flex: none;
-    display: flex;
-    align-items: center;
-    gap: 1cqw;
-    padding: 0 2.4cqw;
-    border-bottom: 1px solid #eee;
-  }
-  .dot {
-    width: 1.3cqw;
-    height: 1.3cqw;
-    border-radius: 50%;
-    background: #e3e1e0;
-  }
-  .url {
-    margin-left: 2cqw;
-    height: 2.6cqw;
-    width: 30cqw;
-    border-radius: 2cqw;
-    background: var(--fill);
-  }
-  .pin {
-    position: absolute;
-    width: 3cqw;
-    height: 3cqw;
-    border-radius: 50%;
-    background: var(--accent);
-    border: 0.6cqw solid #fff;
-    box-shadow: 0 0.6cqw 1.4cqw rgba(0, 0, 0, 0.2);
-  }
-  .row {
     display: grid;
-    grid-template-columns: 1.2fr 1.2fr 1fr;
-    align-items: center;
+    place-items: center;
+    padding: 1.25rem;
+    border-radius: 14px;
+    background: var(--sunken);
   }
-  .barcol {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1cqw;
-    height: 100%;
-    justify-content: flex-end;
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
   }
-  .streets {
-    position: absolute;
-    inset: 0;
-    background-color: #e4e1e0;
-    background-image:
-      repeating-linear-gradient(0deg, #fff 0 6px, transparent 6px 60px),
-      repeating-linear-gradient(90deg, #fff 0 6px, transparent 6px 60px);
-    background-position:
-      0 18px,
-      24px 0;
+  text {
+    fill: var(--muted);
+    font-size: 17px;
   }
-  .taxi {
-    position: absolute;
-    width: 2.6cqw;
-    height: 1.6cqw;
-    border-radius: 0.4cqw;
-    background: oklch(0.82 0.16 90);
-    border: 0.3cqw solid #201e1d;
+  .small {
+    font-size: 15px;
   }
-  .taxi.v {
-    width: 1.6cqw;
-    height: 2.6cqw;
+  .bold {
+    fill: var(--ink);
+    font-weight: 650;
   }
-  .pax {
-    position: absolute;
-    width: 1.6cqw;
-    height: 1.6cqw;
+  .inv {
+    fill: var(--paper);
+  }
+  .wire {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1.75;
+  }
+  .dash {
+    stroke-dasharray: 5 6;
+  }
+  .node {
+    fill: var(--sunken);
+    stroke: var(--teal);
+    stroke-width: 2;
+  }
+  .node.solid {
+    fill: var(--teal);
+  }
+  .box {
+    fill: var(--raised);
+    stroke: var(--line-strong);
+    stroke-width: 1.5;
+  }
+  .box.strong {
+    stroke: var(--coral);
+  }
+  .ok,
+  .no,
+  .fork {
+    fill: none;
+    stroke: var(--teal);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .no,
+  .fork {
+    stroke: var(--coral);
+  }
+  .wave,
+  .layer,
+  .bar-mine {
+    fill: var(--coral);
+  }
+  .brain {
+    fill: var(--teal);
+    opacity: 0.55;
+  }
+  .bar-base {
+    fill: var(--line-strong);
+  }
+  .person {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1.5;
+  }
+  .person.served {
+    fill: var(--muted);
+    stroke: none;
+  }
+  .person.served.best {
+    fill: var(--teal);
+  }
+  @media (max-width: 760px) {
+    .visual {
+      padding: 0.75rem 0.4rem;
+    }
+    text {
+      font-size: 18.5px;
+    }
+    .small {
+      font-size: 16.5px;
+    }
+  }
+  .cells {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    width: 100%;
+    max-width: 430px;
+  }
+  .cells figure {
+    margin: 0;
+    text-align: center;
+  }
+  .cells img {
+    display: block;
+    width: 100%;
+    height: auto;
     border-radius: 50%;
-    background: var(--accent);
+    border: 3px solid var(--line-strong);
   }
-  .track {
-    height: 2cqw;
-    border-radius: 1cqw;
-    background: #f1f0f0;
+  .cells figure:last-of-type img {
+    border-color: var(--teal);
+  }
+  .cells figcaption {
+    margin-top: 0.7rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .cells small {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wave {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wave 1.1s ease-in-out calc(var(--i) * -0.17s) infinite alternate;
+    }
+    .flow {
+      animation: flow 1.2s linear infinite;
+    }
+    /* Runs only while the card is hovered or focused: nothing moves on its own. */
+    :global(.card:not(:hover, :focus-within)) .wave,
+    :global(.card:not(:hover, :focus-within)) .flow {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes wave {
+    from {
+      transform: scaleY(0.45);
+    }
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -22;
+    }
   }
 </style>
